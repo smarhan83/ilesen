@@ -2967,7 +2967,7 @@
                                         DELETE FROM LESEN_KadarBayaran WHERE KadarBayaran_PermohonanID = @Permohonan_ID;
                                         DELETE FROM LESEN_UlasanFail WHERE UlasanFail_PermohonanID = @Permohonan_ID;"
                                 SelectCommand="SELECT ROW_NUMBER() OVER(ORDER BY a.TarikhMohon desc) as RowNo, a.*, c.Pemohon_Name, 
-                                        ISNULL(a.AlamatBaru,ISNULL(a.AlamatPremis,ISNULL(a.AlamatPenjajaan,ISNULL(a.AnjingAlamat,isnull(a.LokasiPasar1,ISNULL(a.LokasiPasar2,ISNULL(a.LokasiPasar3,''))))))) as DisplayAlamat, 
+                                        COALESCE(NULLIF(LTRIM(RTRIM(a.AlamatBaru)),''),NULLIF(LTRIM(RTRIM(a.AlamatPremis)),''),NULLIF(LTRIM(RTRIM(a.AlamatPenjajaan)),''),NULLIF(LTRIM(RTRIM(a.AnjingAlamat)),''),NULLIF(LTRIM(RTRIM(a.LokasiPasar1)),''),NULLIF(LTRIM(RTRIM(a.LokasiPasar2)),''),NULLIF(LTRIM(RTRIM(a.LokasiPasar3)),''),NULLIF(LTRIM(RTRIM(a.LokasiEkspo)),''),NULLIF(LTRIM(RTRIM(a.BillboardLokasi)),''),'') as DisplayAlamat, 
                                         d.Description AS Description, 
                                         CASE WHEN a.Berisiko = 'R' THEN 0 ELSE 1 END AS IsNotRisk  
                                         FROM LESEN_Permohonan a 

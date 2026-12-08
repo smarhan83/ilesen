@@ -687,6 +687,7 @@
 
 .lampiran-card .lampiran-gridview {
     width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
     border: none !important;
 }
@@ -730,9 +731,14 @@
     font-size: 9pt;
     font-weight: 500;
     color: #212529;
+    min-width: 0;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.35;
 }
 
 .lampiran-download {
@@ -1882,7 +1888,7 @@ ORDER BY r.SortOrder">
                 ConnectionString="<%$ ConnectionStrings:webcon_ConnectionStr %>"
                 InsertCommand=""
                 SelectCommand="SELECT a.*,e.*,f.*,g.JenisLesenIdList,g.JenisLesenDescList,g.JenisPerniagaan,g.Rujukan,g.NamaSyarikat,
-                ISNULL(g.AlamatBaru,ISNULL(g.AlamatPremis,ISNULL(g.AlamatPenjajaan,ISNULL(g.AnjingAlamat,isnull(g.LokasiPasar1,ISNULL(g.LokasiPasar2,ISNULL(g.LokasiPasar3,''))))))) as AlamatPremis 
+                COALESCE(NULLIF(LTRIM(RTRIM(g.AlamatBaru)),''),NULLIF(LTRIM(RTRIM(g.AlamatPremis)),''),NULLIF(LTRIM(RTRIM(g.AlamatPenjajaan)),''),NULLIF(LTRIM(RTRIM(g.AnjingAlamat)),''),NULLIF(LTRIM(RTRIM(g.LokasiPasar1)),''),NULLIF(LTRIM(RTRIM(g.LokasiPasar2)),''),NULLIF(LTRIM(RTRIM(g.LokasiPasar3)),''),NULLIF(LTRIM(RTRIM(g.LokasiEkspo)),''),NULLIF(LTRIM(RTRIM(g.BillboardLokasi)),''),'') as AlamatPremis 
 				FROM 
                 v_LESEN_ApprovalList_Curr a 
                 left join LESEN_JabatanAgensi e on e.JabatanAgensi_ID = a.AgensiID
@@ -4181,7 +4187,7 @@ ORDER BY r.SortOrder">
 
     <asp:SqlDataSource ID="SqlDataSourceGrid" runat="server" OnSelected="SqlDataSourceGrid_Selected"
         ConnectionString="<%$ ConnectionStrings:webcon_ConnectionStr %>"
-        SelectCommand="SELECT a.*,e.*,f.*, g.Rujukan,g.IsSuratPemeriksaanFail,ISNULL(g.AlamatBaru,ISNULL(g.AlamatPremis,ISNULL(g.AlamatPenjajaan,ISNULL(g.AnjingAlamat,isnull(g.LokasiPasar1,ISNULL(g.LokasiPasar2,ISNULL(g.LokasiPasar3,''))))))) as AlamatPremis, isnull(h.IsPenilaian,0) as IsPenilaianStatus,   
+        SelectCommand="SELECT a.*,e.*,f.*, g.Rujukan,g.IsSuratPemeriksaanFail,COALESCE(NULLIF(LTRIM(RTRIM(g.AlamatBaru)),''),NULLIF(LTRIM(RTRIM(g.AlamatPremis)),''),NULLIF(LTRIM(RTRIM(g.AlamatPenjajaan)),''),NULLIF(LTRIM(RTRIM(g.AnjingAlamat)),''),NULLIF(LTRIM(RTRIM(g.LokasiPasar1)),''),NULLIF(LTRIM(RTRIM(g.LokasiPasar2)),''),NULLIF(LTRIM(RTRIM(g.LokasiPasar3)),''),NULLIF(LTRIM(RTRIM(g.LokasiEkspo)),''),NULLIF(LTRIM(RTRIM(g.BillboardLokasi)),''),'') as AlamatPremis, isnull(h.IsPenilaian,0) as IsPenilaianStatus,   
             g.NamaSyarikat, g.JenisLesenDescList, g.JenisLesenIdList FROM 
             v_LESEN_ApprovalList_Curr a 
             left join LESEN_JabatanAgensi e on e.JabatanAgensi_ID = a.AgensiID

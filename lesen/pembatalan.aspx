@@ -1464,7 +1464,7 @@ ORDER BY r.SortOrder">
                 ConnectionString="<%$ ConnectionStrings:webcon_ConnectionStr %>"
                 InsertCommand=""
                 SelectCommand="SELECT g.NamaSyarikat,a.*,d.*,e.*,f.*,g.JenisPerniagaan,g.Rujukan,
-                ISNULL(g.AlamatBaru,ISNULL(g.AlamatPremis,ISNULL(g.AlamatPenjajaan,ISNULL(g.AnjingAlamat,isnull(g.LokasiPasar1,ISNULL(g.LokasiPasar2,ISNULL(g.LokasiPasar3,''))))))) as AlamatPremis 
+                COALESCE(NULLIF(LTRIM(RTRIM(g.AlamatBaru)),''),NULLIF(LTRIM(RTRIM(g.AlamatPremis)),''),NULLIF(LTRIM(RTRIM(g.AlamatPenjajaan)),''),NULLIF(LTRIM(RTRIM(g.AnjingAlamat)),''),NULLIF(LTRIM(RTRIM(g.LokasiPasar1)),''),NULLIF(LTRIM(RTRIM(g.LokasiPasar2)),''),NULLIF(LTRIM(RTRIM(g.LokasiPasar3)),''),NULLIF(LTRIM(RTRIM(g.LokasiEkspo)),''),NULLIF(LTRIM(RTRIM(g.BillboardLokasi)),''),'') as AlamatPremis 
 				FROM 
                 v_LESEN_ApprovalListBatal_Curr a
                 inner join LESEN_JenisLesen d on d.JenisLesen_ID = a.JenisLesen_ID
@@ -2670,7 +2670,7 @@ ORDER BY r.SortOrder">
 
     <asp:SqlDataSource ID="SqlDataSourceGrid" runat="server"
         ConnectionString="<%$ ConnectionStrings:webcon_ConnectionStr %>"
-        SelectCommand="SELECT g.NamaSyarikat,a.*,d.*,e.*,f.*, g.IsSuratPemeriksaanFail,g.IsSuratPemeriksaanFail,ISNULL(g.AlamatBaru,ISNULL(g.AlamatPremis,ISNULL(g.AlamatPenjajaan,ISNULL(g.AnjingAlamat,isnull(g.LokasiPasar1,ISNULL(g.LokasiPasar2,ISNULL(g.LokasiPasar3,''))))))) as AlamatPremis, isnull(h.IsPenilaian,0) as IsPenilaianStatus FROM 
+        SelectCommand="SELECT g.NamaSyarikat,a.*,d.*,e.*,f.*, g.IsSuratPemeriksaanFail,g.IsSuratPemeriksaanFail,COALESCE(NULLIF(LTRIM(RTRIM(g.AlamatBaru)),''),NULLIF(LTRIM(RTRIM(g.AlamatPremis)),''),NULLIF(LTRIM(RTRIM(g.AlamatPenjajaan)),''),NULLIF(LTRIM(RTRIM(g.AnjingAlamat)),''),NULLIF(LTRIM(RTRIM(g.LokasiPasar1)),''),NULLIF(LTRIM(RTRIM(g.LokasiPasar2)),''),NULLIF(LTRIM(RTRIM(g.LokasiPasar3)),''),NULLIF(LTRIM(RTRIM(g.LokasiEkspo)),''),NULLIF(LTRIM(RTRIM(g.BillboardLokasi)),''),'') as AlamatPremis, isnull(h.IsPenilaian,0) as IsPenilaianStatus FROM 
             v_LESEN_ApprovalListBatal_Curr a
             inner join LESEN_JenisLesen d on d.JenisLesen_ID = a.JenisLesen_ID
             left join LESEN_JabatanAgensi e on e.JabatanAgensi_ID = a.AgensiID
