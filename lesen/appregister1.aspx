@@ -4544,7 +4544,7 @@
                             <asp:SqlDataSource runat="server" ID="SqlDataSourceGrid" ConnectionString='<%$ ConnectionStrings:webcon_ConnectionStr %>'
                                 DeleteCommand="DELETE FROM LESEN_Permohonan WHERE Permohonan_ID = @Permohonan_ID"
                                 SelectCommand="SELECT ROW_NUMBER() OVER(ORDER BY a.TarikhMohon desc) as RowNo, a.*, c.Pemohon_Name, 
-                                        ISNULL(a.AlamatBaru,ISNULL(a.AlamatPremis,ISNULL(a.AlamatPenjajaan,ISNULL(a.AnjingAlamat,isnull(a.LokasiPasar1,ISNULL(a.LokasiPasar2,ISNULL(a.LokasiPasar3,''))))))) as DisplayAlamat, 
+                                        COALESCE(NULLIF(LTRIM(RTRIM(a.AlamatBaru)),''),NULLIF(LTRIM(RTRIM(a.AlamatPremis)),''),NULLIF(LTRIM(RTRIM(a.AlamatPenjajaan)),''),NULLIF(LTRIM(RTRIM(a.AnjingAlamat)),''),NULLIF(LTRIM(RTRIM(a.LokasiPasar1)),''),NULLIF(LTRIM(RTRIM(a.LokasiPasar2)),''),NULLIF(LTRIM(RTRIM(a.LokasiPasar3)),''),NULLIF(LTRIM(RTRIM(a.LokasiEkspo)),''),NULLIF(LTRIM(RTRIM(a.BillboardLokasi)),''),'') as DisplayAlamat, 
                                         CASE WHEN a.StatusID = 0 and a.IsBatal = 0 then ISNULL(d.Description + 
                                         (SELECT CASE WHEN MIN(ISNULL(reviewStatusID,0)) = 0 THEN ' (Belum Disemak)' 
                                         WHEN MIN(ISNULL(reviewStatusID,0)) = 1 THEN ' (Dalam Proses Semakan)'
