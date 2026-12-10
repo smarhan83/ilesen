@@ -4101,7 +4101,7 @@ ORDER BY r.SortOrder">
 
                 <div class="table-responsive">
                     <%-- Susunan lajur JANGAN diubah: kod-belakang sorok lajur ikut indeks (mobile 0-5 / 6, kebenaran 5) --%>
-                    <asp:GridView ID="GridView1" runat="server"
+                    <asp:GridView ID="GridView1" runat="server" EnablePersistedSelection="true"
                         AllowSorting="True" AutoGenerateColumns="False" DataKeyNames="Permohonan_ID,AgensiID,ApprStatusID,JabatanAgensi_Type,JenisLesen_ID,IsSuratPemeriksaanFail,IsPenilaianStatus,JenisLesenIdList"
                         DataSourceID="SqlDataSourceGrid" GridLines="None"
                         CssClass="kl-table table table-bordered" PagerStyle-CssClass="kl-pager"

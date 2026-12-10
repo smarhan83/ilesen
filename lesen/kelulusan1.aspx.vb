@@ -2162,13 +2162,14 @@ Partial Class kelulusan1
 
             pobjData(0, 0) = "paraSQL" : pobjData(0, 1) = sql
 
-            Session.Item("ReportName" + ReportVar) = lStrReportName
-            Session.Item("pobjData" + ReportVar) = pobjData
-            Session.Item("pathUrl" + ReportVar) = "~/lesen/report/mohonulasan"
-            'MessageBox(Session.Item("pathUrl" + ReportVar), Me)
+            Dim kunciReport As String = ReportVar & "_" & DateTime.Now.Ticks.ToString()
+            Session.Item("ReportName" + kunciReport) = lStrReportName
+            Session.Item("pobjData" + kunciReport) = pobjData
+            Session.Item("pathUrl" + kunciReport) = "~/lesen/report/mohonulasan"
+            'MessageBox(Session.Item("pathUrl" + kunciReport), Me)
             Session.Item("reportPrintType") = "pdf"
 
-            ScriptManager.RegisterClientScriptBlock(Me.Page, Me.[GetType](), ReportVar, "window.open('../ReportViewer.aspx?name=" + ReportVar + "', '_blank', '');", True)
+            ScriptManager.RegisterClientScriptBlock(Me.Page, Me.[GetType](), ReportVar, "window.open('../ReportViewer.aspx?name=" + kunciReport + "', '_blank', '');", True)
         Catch ex As Exception
             MessageBox(ex.Message, Me)
         End Try
@@ -2931,10 +2932,11 @@ Partial Class kelulusan1
 
             pobjData(0, 0) = "paraSQL" : pobjData(0, 1) = sql
 
-            Session.Item("ReportName" + ReportVar) = lStrReportName
-            Session.Item("pobjData" + ReportVar) = pobjData
-            Session.Item("pathUrl" + ReportVar) = "~/lesen/report/pemeriksaan"
-            'MessageBox(Session.Item("pathUrl" + ReportVar), Me)
+            Dim kunciReport As String = ReportVar & "_" & DateTime.Now.Ticks.ToString()
+            Session.Item("ReportName" + kunciReport) = lStrReportName
+            Session.Item("pobjData" + kunciReport) = pobjData
+            Session.Item("pathUrl" + kunciReport) = "~/lesen/report/pemeriksaan"
+            'MessageBox(Session.Item("pathUrl" + kunciReport), Me)
 
             If isPDF Then
                 Session.Item("reportPrintType") = "pdf"
@@ -2942,7 +2944,7 @@ Partial Class kelulusan1
                 Session.Item("reportPrintType") = ""
             End If
 
-            ScriptManager.RegisterClientScriptBlock(Me.Page, Me.[GetType](), ReportVar, "window.open('../ReportViewer.aspx?name=" + ReportVar + "', '_blank', '');", True)
+            ScriptManager.RegisterClientScriptBlock(Me.Page, Me.[GetType](), ReportVar, "window.open('../ReportViewer.aspx?name=" + kunciReport + "', '_blank', '');", True)
         Catch ex As Exception
             MessageBox(ex.Message, Me)
         End Try
