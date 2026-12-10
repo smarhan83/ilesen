@@ -3745,6 +3745,7 @@ Partial Class kelulusan1
                 Lbl_AlamatBaru.Text = "Alamat Baru"
 
                 If lesenid = 8 Then
+                    pnlesen1a.Visible = True
                     Lbl_JenisPerniagaanBaru.Text = "Jenis Perniagaan Tambahan"
                 Else
                     Lbl_JenisPerniagaanBaru.Text = "Pengurangan Jenis Perniagaan"

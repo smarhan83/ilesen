@@ -643,6 +643,7 @@ Partial Class appregister2
 
             Case 8, 29 ' Tambah, pengurangan Jenis Perniagaan
                 If pnla IsNot Nothing Then pnla.Visible = True
+                If lesenId = 8 AndAlso pnla1 IsNot Nothing Then pnla1.Visible = True
                 If pnla3 IsNot Nothing Then pnla3.Visible = True
                 If pnla4 IsNot Nothing Then pnla4.Visible = True
 

@@ -1664,6 +1664,7 @@ Partial Class appregister1
                 lblalamat.Text = "Alamat Baru"
 
                 If lesenid = 8 Then
+                    pnla1.Visible = True
                     lbljenisperniagaan.Text = "Jenis Perniagaan Tambahan"
                 Else
                     lbljenisperniagaan.Text = "Pengurangan Jenis Perniagaan"
@@ -1775,6 +1776,7 @@ Partial Class appregister1
                 Lbl_JenisPerniagaanBaru_ins.Text = "Alamat Baru"
 
                 If lesenid = 8 Then
+                    pnlesen1a_ins.Visible = True
                     Lbl_JenisPerniagaanBaru_ins.Text = "Jenis Perniagaan Tambahan"
                 Else
                     Lbl_JenisPerniagaanBaru_ins.Text = "Pengurangan Jenis Perniagaan"
@@ -1889,7 +1891,7 @@ Partial Class appregister1
             ViewState("SelectedList") = myList
             BindRepeater()
             updateJenisLesenList(newItem.ItemValue, newItem.ItemText)
-                        PanelAccess(CInt(ddlItems.SelectedValue), False)
+            PanelAccess(CInt(ddlItems.SelectedValue), False)
 
             UpdateBerisikoCheckbox()
 
@@ -2073,119 +2075,6 @@ Partial Class appregister1
                 End Using
             End Using
         End Using
-    End Sub
-
-    Protected Sub DDL_JenisLesen_SelectedIndexChanged(sender As Object, e As EventArgs)
-        Dim ddl As DropDownList = DirectCast(FormView1.FindControl("DDL_JenisLesen"), DropDownList)
-        Dim pnla As Panel = DirectCast(FormView1.FindControl("pnlesen1"), Panel)
-        Dim pnla1 As Panel = DirectCast(FormView1.FindControl("pnlesen1a"), Panel)
-        Dim pnla2 As Panel = DirectCast(FormView1.FindControl("pnlesen1b"), Panel)
-        Dim pnla3 As Panel = DirectCast(FormView1.FindControl("pnlesen1c"), Panel)
-        Dim pnla4 As Panel = DirectCast(FormView1.FindControl("pnlesen1d"), Panel)
-        Dim pnla5 As Panel = DirectCast(FormView1.FindControl("pnlesen1e"), Panel)
-        Dim pnlb As Panel = DirectCast(FormView1.FindControl("pnlesen2"), Panel)
-        Dim pnlc As Panel = DirectCast(FormView1.FindControl("pnlesen3"), Panel)
-        Dim pnld As Panel = DirectCast(FormView1.FindControl("pnlesen4"), Panel)
-        Dim pnle As Panel = DirectCast(FormView1.FindControl("pnlesen5"), Panel)
-        Dim pnlf As Panel = DirectCast(FormView1.FindControl("pnlrujukan"), Panel)
-        Dim pnlbatal1 As Panel = DirectCast(FormView1.FindControl("pnlbatal1"), Panel)
-        Dim pnlbillboard As Panel = DirectCast(FormView1.FindControl("pnlbillboard"), Panel)
-        Dim noruj As TextBox = DirectCast(FormView1.FindControl("TB_Rujukan"), TextBox)
-        Dim lbljenisperniagaan As Label = DirectCast(FormView1.FindControl("Lbl_JenisPerniagaanBaru"), Label)
-        Dim lblalamat As Label = DirectCast(FormView1.FindControl("Lbl_AlamatBaru"), Label)
-
-        pnlbillboard.Visible = False
-        pnla.Visible = False
-        pnla1.Visible = False
-        pnla2.Visible = False
-        pnla3.Visible = False
-        pnla4.Visible = False
-        pnla5.Visible = False
-        pnlb.Visible = False
-        pnlc.Visible = False
-        pnld.Visible = False
-        pnle.Visible = False
-        pnlf.Visible = True
-        pnlbatal1.Visible = True
-
-        If FormView1.CurrentMode = FormViewMode.Insert Then
-            noruj.Text = "MPK/599/401/"
-        End If
-
-        Select Case ddl.SelectedValue
-            Case "0"
-                pnlf.Visible = False
-                pnlbatal1.Visible = False
-            Case "3" ' Lesen Anjing
-                pnlc.Visible = True
-                If FormView1.CurrentMode = FormViewMode.Insert Then
-                    noruj.Text = "MPK/599/401/209/LA"
-                End If
-            Case "2", "25" ' Pasar Lambak, Tambah Petak
-                pnlb.Visible = True
-            Case "4" ' Pasar Penjaja
-                pnld.Visible = True
-            Case "1", "30" ' Lesen Perniagaan
-                pnla.Visible = True
-                pnla1.Visible = True
-            Case "6", "7", "28" ' Tukar Alamat Perniagaan, Tambah Premis, Pengurangan Premis
-                pnla.Visible = True
-                pnla1.Visible = True
-                pnla3.Visible = True
-                If ddl.SelectedValue = "28" Then
-                    lblalamat.Text = "Alamat Pengurangan Premis"
-                ElseIf ddl.SelectedValue = "7" Then
-                    lblalamat.Text = "Alamat Premis Tambahan"
-                Else
-                    lblalamat.Text = "Alamat Baru"
-                End If
-            Case "13", "17", "18" ' Permit Kaki Lima, Lot Tepi Kedai, Lebuh Awam
-                pnla.Visible = True
-            Case "14" ' Pembatalan Lesen & Wang Amanah
-                pnla.Visible = True
-            Case "11", "23", "26" ' Tukar Nama Syarikat
-                pnla.Visible = True
-                pnla1.Visible = True
-                pnla3.Visible = True
-                pnla5.Visible = True
-            Case "9", "24" ' Tukar Pemilik Perniagaan
-                pnla.Visible = True
-                pnla1.Visible = True
-                pnla3.Visible = True
-                pnla2.Visible = True
-            Case "10", "12", "16" ' Tambah, Tukar, Pengurangan Visual Iklan
-                pnla.Visible = True
-                pnla1.Visible = True
-            Case "5" ' Billboard
-                pnla.Visible = True
-                pnla1.Visible = True
-                pnlbillboard.Visible = True
-            Case "8", "29" ' Tambah, Pengurangan Jenis Perniagaan
-                pnla.Visible = True
-                pnla3.Visible = True
-                pnla4.Visible = True
-                lblalamat.Text = "Alamat Baru"
-                If ddl.SelectedValue = "8" Then
-                    lbljenisperniagaan.Text = "Jenis Perniagaan Tambahan"
-                Else
-                    lbljenisperniagaan.Text = "Pengurangan Jenis Perniagaan"
-                End If
-            Case "15" ' Expo
-                pnle.Visible = True
-            Case "19"
-                pnla.Visible = True
-                pnla1.Visible = True
-                pnla3.Visible = True
-                pnla5.Visible = True
-            Case "20"
-                pnla.Visible = True
-                pnla1.Visible = True
-                pnla2.Visible = True
-                pnla3.Visible = True
-        End Select
-
-        UpdateKelulusanSementaraUI()
-        Page.SetFocus(Me.ui_btnPageBottom.ClientID)
     End Sub
 
 #End Region
