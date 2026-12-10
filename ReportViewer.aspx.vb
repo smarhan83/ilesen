@@ -33,6 +33,11 @@ Public Class wfrmReport
         'CODEGEN: This method call is required by the Web Form Designer
         'Do not modify it using the code editor.
         InitializeComponent()
+
+        ' Report sentiasa dijana semula: jangan biar pelayar/proksi simpan salinan lama
+        Response.Cache.SetCacheability(HttpCacheability.NoCache)
+        Response.Cache.SetNoStore()
+        Response.Cache.SetExpires(DateTime.UtcNow.AddYears(-1))
         'crRep.SetDatabaseLogon("sa", "qwert", "ANANDPC", "THPMIS")
 
         ' the Above line works even if only username and password is supplied as below
@@ -350,15 +355,62 @@ Public Class wfrmReport
                 formatType = ExportFormatType.CharacterSeparatedValues
                 Exit Select
         End Select
-        crRep.ExportToHttpResponse(formatType, Response, True, Session.Item("reportName" + Request.QueryString("name")))
+        HantarFail(formatType, True)
         Response.End()
     End Sub
 
     Protected Sub PrintToPDF(sender As Object, e As EventArgs)
 
-        crRep.ExportToHttpResponse(CrystalDecisions.[Shared].ExportFormatType.PortableDocFormat, Context.Response, False, Session.Item("reportName" + Request.QueryString("name")))
+        HantarFail(CrystalDecisions.[Shared].ExportFormatType.PortableDocFormat, False)
 
     End Sub
+
+    ''' <summary>
+    ''' Hantar report kepada pelayar dengan nama fail unik (cap masa) dan tanpa cache,
+    ''' supaya pengguna tidak melihat salinan report lama dari cache pelayar/proksi.
+    ''' </summary>
+    Private Sub HantarFail(ByVal formatType As ExportFormatType, ByVal sebagaiLampiran As Boolean)
+        Dim sambungan As String = ".pdf"
+        Dim jenisKandungan As String = "application/pdf"
+        Select Case formatType
+            Case ExportFormatType.Excel : sambungan = ".xls" : jenisKandungan = "application/vnd.ms-excel"
+            Case ExportFormatType.WordForWindows : sambungan = ".doc" : jenisKandungan = "application/msword"
+            Case ExportFormatType.CharacterSeparatedValues : sambungan = ".csv" : jenisKandungan = "text/csv"
+        End Select
+
+        Dim bait As Byte()
+        Using s As System.IO.Stream = crRep.ExportToStream(formatType)
+            Using ms As New System.IO.MemoryStream()
+                s.CopyTo(ms)
+                bait = ms.ToArray()
+            End Using
+        End Using
+
+        Response.Clear()
+        Response.ClearHeaders()
+        Response.ContentType = jenisKandungan
+        Response.Cache.SetCacheability(HttpCacheability.NoCache)
+        Response.Cache.SetNoStore()
+        Response.Cache.SetExpires(DateTime.UtcNow.AddYears(-1))
+        Response.AppendHeader("Pragma", "no-cache")
+        Response.AppendHeader("Content-Disposition", If(sebagaiLampiran, "attachment", "inline") & "; filename=""" & NamaFailUnik() & sambungan & """")
+        Response.AppendHeader("Content-Length", bait.Length.ToString())
+        Response.OutputStream.Write(bait, 0, bait.Length)
+        Response.Flush()
+    End Sub
+
+    ''' <summary>Nama report (tanpa .rpt) + _yyyyMMdd_HHmmss, cth. suratkelulusan_v2_20261210_143015.</summary>
+    Private Function NamaFailUnik() As String
+        Dim asal As String = Convert.ToString(Session.Item("reportName" & Request.QueryString("name")))
+        If String.IsNullOrWhiteSpace(asal) Then asal = Convert.ToString(Request.QueryString("name"))
+        If String.IsNullOrWhiteSpace(asal) Then asal = "Report"
+        asal = System.IO.Path.GetFileNameWithoutExtension(asal)
+        For Each c As Char In System.IO.Path.GetInvalidFileNameChars()
+            asal = asal.Replace(c, "_"c)
+        Next
+        asal = asal.Replace(""""c, "_"c).Replace(" "c, "_"c)
+        Return asal & "_" & DateTime.Now.ToString("yyyyMMdd_HHmmss")
+    End Function
 
     Private Sub reportSys_Unload(sender As Object, e As EventArgs) Handles reportSys.Unload
         crRep.Close()

@@ -197,9 +197,22 @@ Partial Class wfrmReport1
 
                 Dim finalPDF As Byte() = finalStream.ToArray()
 
+                ' Nama fail unik + tanpa cache: elak pengguna melihat report lama dari cache
+                Dim namaFail As String = System.IO.Path.GetFileNameWithoutExtension(Convert.ToString(Request.QueryString("name")))
+                If String.IsNullOrWhiteSpace(namaFail) Then namaFail = "CombinedReport"
+                For Each c As Char In System.IO.Path.GetInvalidFileNameChars()
+                    namaFail = namaFail.Replace(c, "_"c)
+                Next
+                namaFail = namaFail.Replace(" "c, "_"c) & "_" & DateTime.Now.ToString("yyyyMMdd_HHmmss") & ".pdf"
+
                 Response.Clear()
+                Response.ClearHeaders()
                 Response.ContentType = "application/pdf"
-                Response.AddHeader("Content-Disposition", "inline; filename=CombinedReport.pdf")
+                Response.Cache.SetCacheability(HttpCacheability.NoCache)
+                Response.Cache.SetNoStore()
+                Response.Cache.SetExpires(DateTime.UtcNow.AddYears(-1))
+                Response.AppendHeader("Pragma", "no-cache")
+                Response.AddHeader("Content-Disposition", "inline; filename=""" & namaFail & """")
                 Response.OutputStream.Write(finalPDF, 0, finalPDF.Length)
                 Response.Flush()
                 Response.End()
