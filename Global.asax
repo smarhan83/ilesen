@@ -12,7 +12,7 @@
 
     ' Keselamatan muat naik: tolak sebarang fail yang bukan jenis dokumen/imej yang dibenarkan
     ' (elak web shell .aspx/.ashx/.config dll dimuat naik ke ~/doc atau ~/Uploads).
-    Private Shared ReadOnly JenisFailDibenarkan As String() = {"", ".pdf", ".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".tif", ".tiff",
+    Private Shared ReadOnly JenisFailDibenarkan As String() = {"", ".pdf", ".jpg", ".jpeg", ".jfif", ".jpe", ".png", ".gif", ".webp", ".bmp", ".tif", ".tiff",
                                                                ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".txt", ".csv", ".zip", ".rar"}
 
     Sub Application_PreRequestHandlerExecute(sender As Object, e As EventArgs)
