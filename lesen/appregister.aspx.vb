@@ -1120,7 +1120,7 @@ Partial Class appregister
                 If CInt(Request.QueryString("pid")) > 0 Then
                     ButtonAddAssignment.Visible = False
 
-                    Page.ClientScript.RegisterStartupScript(Me.[GetType](), "showPage", "<script>document.getElementById('MainContent_TB_PermohonanID').value = '" & Request.QueryString("pid") & "';
+                    Page.ClientScript.RegisterStartupScript(Me.[GetType](), "showPage", "<script>document.getElementById('MainContent_TB_PermohonanID').value = '" & CInt(Request.QueryString("pid")).ToString() & "';
 					document.getElementById('MainContent_btnSearch').click();
 					</script>", False)
 

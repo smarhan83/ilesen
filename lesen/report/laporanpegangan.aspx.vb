@@ -8,6 +8,16 @@ Partial Class laporanpegangan
 			Return
 		End If
 
+		' Keselamatan: SQL ini dihantar sebagai teks kepada Crystal (paraSQL), jadi tarikh mesti disahkan
+		' dan dibina semula (bukan teks asal) untuk elak SQL injection.
+		Dim tarikhA, tarikhB As DateTime
+		If Not DateTime.TryParseExact(TB_Date1.Text, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture, Globalization.DateTimeStyles.None, tarikhA) OrElse
+		   Not DateTime.TryParseExact(TB_Date2.Text, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture, Globalization.DateTimeStyles.None, tarikhB) Then
+			Label1.Text = "Tarikh tidak sah."
+			Return
+		End If
+		Dim strTarikhA As String = tarikhA.ToString("yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture)
+		Dim strTarikhB As String = tarikhB.ToString("yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture)
 		Dim sql As String = ""
 		Dim ReportVar As String = "laporanpegangan"
 
@@ -28,8 +38,8 @@ INNER JOIN TBL_LOOKUPS e ON e.id = b.Pemohon_Race
 WHERE a.IsBatal = 0 AND a.TarikhMohon BETWEEN '@entrydatea' AND '@entrydateb' 
 ORDER BY a.TarikhMohon ASC"
 
-			sql = sql.Replace("@entrydatea", TB_Date1.Text)
-			sql = sql.Replace("@entrydateb", TB_Date2.Text)
+			sql = sql.Replace("@entrydatea", strTarikhA)
+			sql = sql.Replace("@entrydateb", strTarikhB)
 
 			Label1.Text = ""
 
@@ -38,8 +48,8 @@ ORDER BY a.TarikhMohon ASC"
 
 			pobjData(0, 0) = "paraSQL" : pobjData(0, 1) = sql
 			pobjData(1, 0) = "paraType" : pobjData(1, 1) = DropDownListFieldStatus.SelectedItem.Text
-			pobjData(2, 0) = "paraDateA" : pobjData(2, 1) = TB_Date1.Text
-			pobjData(3, 0) = "paraDateB" : pobjData(3, 1) = TB_Date2.Text
+			pobjData(2, 0) = "paraDateA" : pobjData(2, 1) = strTarikhA
+			pobjData(3, 0) = "paraDateB" : pobjData(3, 1) = strTarikhB
 
 			Session.Item("ReportName" + ReportVar) = lStrReportName
 			Session.Item("pobjData" + ReportVar) = pobjData
