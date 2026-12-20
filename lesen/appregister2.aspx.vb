@@ -59,7 +59,7 @@ Partial Class appregister2
                     ButtonAddAssignment.Visible = False
 
                     Dim script As String = "<script>" &
-                        "document.getElementById('MainContent_TB_PermohonanID').value = '" & Request.QueryString("pid") & "';" &
+                        "document.getElementById('MainContent_TB_PermohonanID').value = '" & CInt(Request.QueryString("pid")).ToString() & "';" &
                         "document.getElementById('MainContent_btnSearch').click();" &
                         "</script>"
 

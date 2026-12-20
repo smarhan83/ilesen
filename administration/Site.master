@@ -10,7 +10,6 @@
     <script type='text/javascript' src='../Scripts/jquery-1.2.3.min.js'></script>
     <script type='text/javascript' src='../Scripts/menu.js'></script>
     <link rel="stylesheet" href="../css/menu.css" type="text/css" media="screen" />
-    <script type="text/javascript" language="javascript" src="FileManager/js/AjaxToolKitManager.js"></script>
     <script type="text/javascript" src="../Scripts/jquery-1.11.3.min.js"></script>
     <script type="text/javascript">
         $(document).ready(function () {
