@@ -1566,7 +1566,7 @@
                         <div class="address-card">
                             <i class="bi bi-geo-alt"></i>
                             <div style="flex:1;">
-                                <div class="addr-label">Alamat Pemohon</div>
+                                <div class="addr-label">Alamat Surat Menyurat</div>
                                 <asp:TextBox ID="txtAlamatPemohon" runat="server" Text='<%# Eval("Pemohon_Address") %>' CssClass="form-control-plain" TextMode="MultiLine" Rows="4" Enabled="false"></asp:TextBox>
                             </div>
                         </div>
@@ -1574,7 +1574,7 @@
                         <div class="address-card">
                             <i class="bi bi-geo-alt-fill"></i>
                             <div style="flex:1;">
-                                <div class="addr-label">Alamat Lokasi</div>
+                                <div class="addr-label">Alamat Perniagaan</div>
                                 <asp:TextBox ID="TextBox1" runat="server" Text='<%# Eval("AlamatPremis") %>' CssClass="form-control-plain" TextMode="MultiLine" Rows="4" Enabled="false"></asp:TextBox>
                             </div>
                         </div>
